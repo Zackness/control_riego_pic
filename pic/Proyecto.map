@@ -1,0 +1,299 @@
+MPLINK 4.45, Linker
+Linker Map File - Created Sat Aug 08 14:40:20 2026
+
+                                 Section Info
+                  Section       Type    Address   Location Size(Bytes)
+                ---------  ---------  ---------  ---------  ---------
+                   .org_0       code   0x000000    program   0x000000
+                   .org_1       code   0x000000    program   0x000004
+                   .org_2       code   0x000008    program   0x000004
+                   .org_3       code   0x000018    program   0x0005ac
+.config_300000_PROYECTO.O    romdata   0x300000    program   0x000001
+.config_300001_PROYECTO.O    romdata   0x300001    program   0x000001
+.config_300002_PROYECTO.O    romdata   0x300002    program   0x000001
+.config_300003_PROYECTO.O    romdata   0x300003    program   0x000001
+.config_300005_PROYECTO.O    romdata   0x300005    program   0x000001
+.config_300006_PROYECTO.O    romdata   0x300006    program   0x000001
+.config_300008_PROYECTO.O    romdata   0x300008    program   0x000001
+.config_300009_PROYECTO.O    romdata   0x300009    program   0x000001
+.config_30000A_PROYECTO.O    romdata   0x30000a    program   0x000001
+.config_30000B_PROYECTO.O    romdata   0x30000b    program   0x000001
+.config_30000C_PROYECTO.O    romdata   0x30000c    program   0x000001
+.config_30000D_PROYECTO.O    romdata   0x30000d    program   0x000001
+
+
+
+                              Program Memory Usage 
+                               Start         End      
+                           ---------   ---------      
+                            0x000000    0x000003      
+                            0x000008    0x00000b      
+                            0x000018    0x0005c3      
+                            0x300000    0x300003      
+                            0x300005    0x300006      
+                            0x300008    0x30000d      
+            1472 out of 33048 program addresses used, program memory utilization is 4%
+
+
+
+                              Symbols - Sorted by Name
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                  AJUSTAR   0x00058e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+             APAGAR_BOMBA   0x000104    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+              ATENDER_CAD   0x0000c8    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+   ATENDER_INTERRUPCION_H   0x00009c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+     BIN_BCD_ASCII_16_BIT   0x000574    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+      BIN_BCD_ASCII_8_BIT   0x000548    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+    BUCLE_1_RETARDO_100MS   0x000356    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_100US   0x000238    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_10MS   0x0002d4    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_10US   0x0001fc    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_15MS   0x0002e6    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_15US   0x000206    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_1_RETARDO_1MS   0x00027c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+       BUCLE_1_RETARDO_1S   0x0003da    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_200MS   0x000372    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_200US   0x000246    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_20MS   0x0002fe    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_20US   0x000212    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_250MS   0x00039a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_250US   0x000258    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_25MS   0x00031a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_25US   0x000220    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_1_RETARDO_2MS   0x00028e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_1_RETARDO_3MS   0x0002a2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_500MS   0x0003ba    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_500US   0x00026a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_50MS   0x000336    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_50US   0x00022a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_1_RETARDO_5MS   0x0002b8    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_1_RETARDO_5US   0x0001ee    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_100MS   0x000352    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_2_RETARDO_10MS   0x0002d0    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_2_RETARDO_15MS   0x0002e2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_2_RETARDO_1MS   0x000278    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+       BUCLE_2_RETARDO_1S   0x0003d6    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_200MS   0x00036e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_200US   0x000242    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_2_RETARDO_20MS   0x0002fa    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_250MS   0x000396    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_250US   0x000254    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_2_RETARDO_25MS   0x000316    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_2_RETARDO_2MS   0x00028a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_2_RETARDO_3MS   0x00029e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_500MS   0x0003b6    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_500US   0x000266    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_2_RETARDO_50MS   0x000332    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_2_RETARDO_5MS   0x0002b4    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+                BUCLE_3US   0x000506    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+    BUCLE_3_RETARDO_100MS   0x00034e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+       BUCLE_3_RETARDO_1S   0x0003d2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_3_RETARDO_200MS   0x00036a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_3_RETARDO_250MS   0x000392    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_3_RETARDO_500MS   0x0003b2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_3_RETARDO_50MS   0x00032e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+                 CALCULAR   0x00052a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+         CALCULAR_CENTENA   0x00057e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+         CALCULAR_DECENAS   0x0005b2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+            CLEAR_DISPLAY   0x000454    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+            CLEAR_LINEA_2   0x00045c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+   CONFIGURAR_CAD_CANAL_0   0x000088    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+   CONFIGURAR_CAD_CANAL_1   0x000092    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+  CONFIGURAR_INTERRUPCION   0x000066    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+           CONFIGURAR_LCD   0x00042e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+       CONFIGURAR_PUERTOS   0x000034    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+         CONFIGURAR_USART   0x000076    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+        CONVERTIR_HUM_UDC   0x0001a2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+      CONVERTIR_NIVEL_UDC   0x0001b8    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+       CONVERTIR_TEMP_UDC   0x00018a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+                       DD   0x000568    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+                       DR   0x00055a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+                  ECHO_OP   0x000524    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+              ENVIAR_DATO   0x00010e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+          ENVIAR_DATOS_BT   0x000158    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+            EVALUAR_RIEGO   0x000132    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+      EVALUAR_TEMPERATURA   0x000128    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+              FIN_CENTENA   0x0005aa    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+               FIN_DECENA   0x0005be    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+             FIN_MEDICION   0x000542    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+         FIN_RECIBIR_DATO   0x00010c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+              GUARDAR_HUM   0x0000e0    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+             GUARDAR_LM35   0x0000d2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+             HUMEDAD_ALTA   0x000154    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+                   INICIO   0x00001c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+              LCD_CONTROL   0x0003e8    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+                 LCD_DATO   0x0003ee    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+               LCD_ENVIAR   0x0003f0    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+              LCD_LINEA_1   0x0004de    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+              LCD_LINEA_2   0x0004e6    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+              LCD_LINEA_3   0x0004ee    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+              LCD_LINEA_4   0x0004fa    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+           MEDICION_ULTRA   0x000516    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+                 PROGRAMA   0x0001d0    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+             RECIBIR_DATO   0x0000ee    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+                RECORRIDO   0x00052c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+            RETARDO_100MS   0x00034a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_100US   0x000234    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_10MS   0x0002cc    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_10US   0x0001f8    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_15MS   0x0002de    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_15US   0x000202    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+              RETARDO_1MS   0x000274    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+               RETARDO_1S   0x0003ce    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_200MS   0x000366    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_200US   0x00023e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_20MS   0x0002f6    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_20US   0x00020e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_250MS   0x00038e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_250US   0x000250    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_25MS   0x000312    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_25US   0x00021c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+              RETARDO_2MS   0x000286    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+              RETARDO_3MS   0x00029a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+              RETARDO_3US   0x000502    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+            RETARDO_500MS   0x0003ae    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_500US   0x000262    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_50MS   0x00032a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_50US   0x000226    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+              RETARDO_5MS   0x0002b0    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+              RETARDO_5US   0x0001ea    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+       SALIR_INTERRUPCION   0x0000ba    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+       TANQUE_LLENO_REGAR   0x000140    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+    TANQUE_VACIO_NO_REGAR   0x00014a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+VERIFICAR_ERROR_DE_OVERRUN   0x00011c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+                       WD   0x000550    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+                       WW   0x00055e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+
+
+
+                              Symbols - Sorted by Address
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                   INICIO   0x00001c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+       CONFIGURAR_PUERTOS   0x000034    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+  CONFIGURAR_INTERRUPCION   0x000066    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+         CONFIGURAR_USART   0x000076    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+   CONFIGURAR_CAD_CANAL_0   0x000088    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+   CONFIGURAR_CAD_CANAL_1   0x000092    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+   ATENDER_INTERRUPCION_H   0x00009c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+       SALIR_INTERRUPCION   0x0000ba    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+              ATENDER_CAD   0x0000c8    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+             GUARDAR_LM35   0x0000d2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+              GUARDAR_HUM   0x0000e0    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+             RECIBIR_DATO   0x0000ee    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+             APAGAR_BOMBA   0x000104    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+         FIN_RECIBIR_DATO   0x00010c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+              ENVIAR_DATO   0x00010e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+VERIFICAR_ERROR_DE_OVERRUN   0x00011c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+      EVALUAR_TEMPERATURA   0x000128    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+            EVALUAR_RIEGO   0x000132    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+       TANQUE_LLENO_REGAR   0x000140    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+    TANQUE_VACIO_NO_REGAR   0x00014a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+             HUMEDAD_ALTA   0x000154    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+          ENVIAR_DATOS_BT   0x000158    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+       CONVERTIR_TEMP_UDC   0x00018a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+        CONVERTIR_HUM_UDC   0x0001a2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+      CONVERTIR_NIVEL_UDC   0x0001b8    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+                 PROGRAMA   0x0001d0    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\Proyecto.ASM
+              RETARDO_5US   0x0001ea    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_1_RETARDO_5US   0x0001ee    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_10US   0x0001f8    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_10US   0x0001fc    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_15US   0x000202    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_15US   0x000206    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_20US   0x00020e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_20US   0x000212    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_25US   0x00021c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_25US   0x000220    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_50US   0x000226    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_50US   0x00022a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_100US   0x000234    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_100US   0x000238    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_200US   0x00023e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_200US   0x000242    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_200US   0x000246    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_250US   0x000250    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_250US   0x000254    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_250US   0x000258    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_500US   0x000262    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_500US   0x000266    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_500US   0x00026a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+              RETARDO_1MS   0x000274    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_2_RETARDO_1MS   0x000278    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_1_RETARDO_1MS   0x00027c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+              RETARDO_2MS   0x000286    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_2_RETARDO_2MS   0x00028a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_1_RETARDO_2MS   0x00028e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+              RETARDO_3MS   0x00029a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_2_RETARDO_3MS   0x00029e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_1_RETARDO_3MS   0x0002a2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+              RETARDO_5MS   0x0002b0    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_2_RETARDO_5MS   0x0002b4    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+      BUCLE_1_RETARDO_5MS   0x0002b8    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_10MS   0x0002cc    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_2_RETARDO_10MS   0x0002d0    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_10MS   0x0002d4    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_15MS   0x0002de    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_2_RETARDO_15MS   0x0002e2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_15MS   0x0002e6    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_20MS   0x0002f6    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_2_RETARDO_20MS   0x0002fa    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_20MS   0x0002fe    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_25MS   0x000312    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_2_RETARDO_25MS   0x000316    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_25MS   0x00031a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+             RETARDO_50MS   0x00032a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_3_RETARDO_50MS   0x00032e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_2_RETARDO_50MS   0x000332    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+     BUCLE_1_RETARDO_50MS   0x000336    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_100MS   0x00034a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_3_RETARDO_100MS   0x00034e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_100MS   0x000352    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_100MS   0x000356    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_200MS   0x000366    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_3_RETARDO_200MS   0x00036a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_200MS   0x00036e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_200MS   0x000372    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_250MS   0x00038e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_3_RETARDO_250MS   0x000392    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_250MS   0x000396    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_250MS   0x00039a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+            RETARDO_500MS   0x0003ae    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_3_RETARDO_500MS   0x0003b2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_2_RETARDO_500MS   0x0003b6    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+    BUCLE_1_RETARDO_500MS   0x0003ba    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+               RETARDO_1S   0x0003ce    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+       BUCLE_3_RETARDO_1S   0x0003d2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+       BUCLE_2_RETARDO_1S   0x0003d6    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+       BUCLE_1_RETARDO_1S   0x0003da    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\RETARDOS_20MHZ.INC
+              LCD_CONTROL   0x0003e8    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+                 LCD_DATO   0x0003ee    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+               LCD_ENVIAR   0x0003f0    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+           CONFIGURAR_LCD   0x00042e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+            CLEAR_DISPLAY   0x000454    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+            CLEAR_LINEA_2   0x00045c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+              LCD_LINEA_1   0x0004de    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+              LCD_LINEA_2   0x0004e6    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+              LCD_LINEA_3   0x0004ee    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+              LCD_LINEA_4   0x0004fa    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\LCD.INC
+              RETARDO_3US   0x000502    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+                BUCLE_3US   0x000506    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+           MEDICION_ULTRA   0x000516    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+                  ECHO_OP   0x000524    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+                 CALCULAR   0x00052a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+                RECORRIDO   0x00052c    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+             FIN_MEDICION   0x000542    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\ULTRASONICO.INC
+      BIN_BCD_ASCII_8_BIT   0x000548    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+                       WD   0x000550    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+                       DR   0x00055a    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+                       WW   0x00055e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+                       DD   0x000568    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+     BIN_BCD_ASCII_16_BIT   0x000574    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+         CALCULAR_CENTENA   0x00057e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+                  AJUSTAR   0x00058e    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+              FIN_CENTENA   0x0005aa    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+         CALCULAR_DECENAS   0x0005b2    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+               FIN_DECENA   0x0005be    program     static C:\Users\admin\Desktop\Universidad\Octavo semestre\Microcontroladores\Proyecto\Programa Proyecto\UDC.INC
+
+
