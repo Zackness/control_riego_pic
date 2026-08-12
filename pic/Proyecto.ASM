@@ -46,7 +46,7 @@ CONFIGURAR_PUERTOS
 	
 	CLRF 	LATA
 	CLRF 	PORTA
-	MOVLW 	B'00111111'   ; RA0 Entrada analógica para el LM35, RA1 Entrada analógica para el YL-69
+	MOVLW 	B'00110111'   ; RA0 Entrada analógica para el LM35, RA1 Entrada analógica para el YL-69, RA3 TRIGGER y RA4 ECHO 
 	MOVWF	TRISA 
 	
 	CLRF 	LATB
@@ -217,37 +217,56 @@ HUMEDAD_ALTA
 	RETURN
 	
 ;-----------------------------------------------------------------------------------------------------;
-; Protocolo BT hacia la app Flutter (9600 8N1):
-;   Tddd Hddd Nddd   (ddd = 3 digitos ASCII)
-; Comandos desde la app:
-;   'B' = bomba ON (llenar)   |   'A' = bomba OFF (vaciar/detener)
 ENVIAR_DATOS_BT
 	MOVLW	'T'
 	CALL	ENVIAR_DATO
 	MOVF	TEMP_LM35,W
-	CALL	ENVIAR_VALOR_ASCII
+	CALL	CONVERTIR_TEMP_UDC
+	CALL	ENVIAR_DATO
 
 	MOVLW	'H'
 	CALL	ENVIAR_DATO
 	MOVF	HUM_YL_69,W
-	CALL	ENVIAR_VALOR_ASCII
+	CALL	CONVERTIR_HUM_UDC
+	CALL	ENVIAR_DATO
 
 	MOVLW	'N'
 	CALL	ENVIAR_DATO
 	MOVF	NIVEL_TANQUE,W
-	CALL	ENVIAR_VALOR_ASCII
+	CALL	CONVERTIR_NIVEL_UDC
+	CALL	ENVIAR_DATO
+	RETURN	
+;-----------------------------------------------------------------------------------------------------;
+CONVERTIR_TEMP_UDC
+	CALL	BIN_BCD_ASCII_8_BIT
+    MOVF    CENTENA,W						
+    CALL    LCD_DATO
+    MOVF    DECENA,W
+    CALL    LCD_DATO
+    MOVF    UNIDAD,W
+	MOVLW 'C'
+	MOVLW '°'
 	RETURN
 ;-----------------------------------------------------------------------------------------------------;
-; ENTRADA: W = valor 8 bit
-; SALIDA:  envia CENTENA,DECENA,UNIDAD en ASCII por USART
-ENVIAR_VALOR_ASCII
+CONVERTIR_HUM_UDC
 	CALL	BIN_BCD_ASCII_8_BIT
-	MOVF	CENTENA,W
-	CALL	ENVIAR_DATO
-	MOVF	DECENA,W
-	CALL	ENVIAR_DATO
-	MOVF	UNIDAD,W
-	CALL	ENVIAR_DATO
+    MOVF    CENTENA,W						
+    CALL    LCD_DATO
+    MOVF    DECENA,W
+    CALL    LCD_DATO
+    MOVF    UNIDAD,W
+	MOVLW '%'
+	RETURN
+;-----------------------------------------------------------------------------------------------------;
+CONVERTIR_NIVEL_UDC
+	CALL	BIN_BCD_ASCII_8_BIT
+    MOVF    CENTENA,W						
+    CALL    LCD_DATO
+    MOVF    DECENA,W
+    CALL    LCD_DATO
+    MOVF    UNIDAD,W
+	MOVLW 'c'
+	MOVLW 'm'
 	RETURN
 ;-----------------------------------------------------------------------------------------------------;
 PROGRAMA

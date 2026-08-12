@@ -1,24 +1,32 @@
-# Firmware PIC18F4550 — Control riego / tanque
+# Firmware PIC18F4550
 
-Archivos originales del equipo (Otto Rojas, María Franco, Julio Gaitan, Hector Ramos)
-más ajuste de transmisión Bluetooth para la app Flutter.
+Código en ensamblador del equipo de laboratorio **UNEXPO** (sección 1, prof. Ing. Yoel Pire).
 
-## Archivos
+**Autores:** Otto Rojas, María Franco, Julio Gaitan, Hector Ramos.
 
 | Archivo | Rol |
 |---------|-----|
-| `Proyecto.ASM` | Programa principal, USART, CAD, lógica riego/temp |
-| `ULTRASONICO.INC` | Medición HC-SR04 → `NIVEL_TANQUE` |
-| `UDC.INC` | Binario → BCD/ASCII |
-| `LCD.INC` | Driver LCD (si se usa pantalla) |
+| `Proyecto.ASM` | Programa base |
+| `Proyecto-2.ASM` / `.HEX` | Trama BT `TdddHdddNddd#` |
+| `Proyecto-3.ASM` | Humedad P/M/O; umbral tanque 20 cm |
+| `Proyecto-4.ASM` | Temperatura en °C (`TEMP_CAD`) |
+| `ULTRASONICO.INC` | Nivel HC-SR04 |
+| `UDC.INC` | Binario → ASCII |
+| `LCD.INC` | LCD |
 | `RETARDOS_20MHZ.INC` | Retardos @ 20 MHz |
 
-## Comunicación con la app
+## Protocolo que entiende la app Flutter
 
-Ver `../README.md` sección **Protocolo HC-05**.
+| Byte | Significado |
+|------|-------------|
+| `B` | Comenzar / llenar (app → PIC) |
+| `A` | Detener (app → PIC) |
+| `T` + 3 dígitos | Temperatura °C |
+| `H` + `P`/`M`/`O` | Humedad Baja / Media / Alta |
+| `N` + 3 dígitos | Nivel (cm) |
+| `L` | Hay agua para regar |
+| `V` | No se puede regar |
+| `#` | Fin de trama |
 
-Rutinas clave en `Proyecto.ASM`:
-
-- `RECIBIR_DATO` — comandos `B` / `A`
-- `ENVIAR_DATOS_BT` + `ENVIAR_VALOR_ASCII` — trama `TdddHdddNddd`
-- `EVALUAR_RIEGO` — puede emitir `L` o `V`
+En `Proyecto.ASM`, `CONVERTIR_*_UDC` manda los dígitos a la **LCD**; por USART suelen salir solo letras.  
+`Proyecto-2` en adelante envía los valores por Bluetooth (lo que la app necesita para mostrar números).

@@ -1,0 +1,25 @@
+Proyecto-2.HEX  <--- se graba en el PIC (lo que ya subieron)
+       ^
+       |  ensamblado / compilado (MPLAB / MPASM)
+       |
+Proyecto-2.ASM  <--- ESTE es el codigo fuente para estudiar
+
+NO hace falta "sacar" el ASM del HEX: ya existe y es el mismo
+programa que genero ese HEX (misma carpeta, misma fecha de build).
+
+Archivos:
+  - pic/Proyecto-2.ASM
+  - pic/Proyecto-2.HEX
+  - Downloads/Programa Proyecto/Proyecto-2.ASM   (igual, MD5 identico)
+  - Downloads/Programa Proyecto/Proyecto-2.HEX   (igual, MD5 identico)
+
+Que estudiar para la defensa (en Proyecto-2.ASM):
+  1) RECIBIR_DATO      (~L148)  comandos B y A
+  2) ENVIAR_DATOS_BT   (~L219)  trama Tddd Hddd Nddd #
+  3) EVALUAR_RIEGO     (~L192)  bomba auto comentada; L/V
+  4) MEDICION_ULTRA    (ULTRASONICO.INC)  NIVEL_TANQUE en cm
+  5) PROGRAMA          (~L261)  bucle principal
+
+Diferencia clave vs Proyecto.ASM:
+  ENVIAR_DATOS_BT manda CENTENA/DECENA/UNIDAD por USART (Bluetooth),
+  no solo a la LCD.

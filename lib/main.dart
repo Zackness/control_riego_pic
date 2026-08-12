@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bluetooth_serial/flutter_bluetooth_serial.dart';
+import 'package:flutter_bluetooth_serial_plus/flutter_bluetooth_serial_plus.dart';
 
 import 'protocolo_pic.dart';
 import 'servicio_bluetooth.dart';
@@ -38,6 +38,7 @@ class PantallaPrincipal extends StatefulWidget {
 
 class _PantallaPrincipalState extends State<PantallaPrincipal> {
   final ServicioBluetooth _bt = ServicioBluetooth();
+  final ScrollController _termScroll = ScrollController();
 
   EstadoBt _estado = EstadoBt.desconectado;
   LecturaSensores _lectura = const LecturaSensores();
@@ -45,6 +46,7 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
   BluetoothDevice? _seleccionado;
   String _mensaje = 'Empareja el HC-05 en Ajustes del teléfono y luego conéctalo aquí.';
   bool _ocupado = false;
+  final List<String> _terminal = [];
 
   @override
   void initState() {
@@ -53,10 +55,27 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
       if (mounted) setState(() => _estado = e);
     });
     _bt.lecturas.listen((l) {
-      if (mounted) setState(() => _lectura = l);
+      if (!mounted) return;
+      setState(() {
+        if (l.nivelCm != null &&
+            _lectura.nivelCm != null &&
+            l.nivelCm != _lectura.nivelCm) {
+          _nivelAnterior = _lectura.nivelCm;
+        }
+        _lectura = l;
+      });
     });
     _bt.logs.listen((m) {
       if (mounted) setState(() => _mensaje = m);
+    });
+    _bt.terminal.listen((linea) {
+      if (!mounted) return;
+      setState(() => _terminal.add(linea));
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_termScroll.hasClients) {
+          _termScroll.jumpTo(_termScroll.position.maxScrollExtent);
+        }
+      });
     });
     _preparar();
   }
@@ -139,6 +158,7 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
 
   @override
   void dispose() {
+    _termScroll.dispose();
     _bt.dispose();
     super.dispose();
   }
@@ -158,20 +178,43 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
     }
   }
 
-  String get _textoTanque {
-    switch (_lectura.estadoTanque) {
-      case 'L':
-        return 'Tanque OK para regar';
-      case 'V':
-        return 'Tanque vacío';
+  String get _textoRiego {
+    switch (_lectura.estadoRiego) {
+      case ProtocoloPic.estadoPuedeRegar:
+        return 'L · Hay agua para regar (ultrasonido ≤ ${ProtocoloPic.umbralNivelCm} cm)';
+      case ProtocoloPic.estadoNoPuedeRegar:
+        return 'V · No se puede regar (ultrasonido > ${ProtocoloPic.umbralNivelCm} cm)';
       default:
-        return 'Sin aviso del PIC';
+        return 'Esperando L/V del PIC (umbral ultrasonido ${ProtocoloPic.umbralNivelCm} cm)…';
     }
   }
+
+  String get _textoTendenciaNivel {
+    final n = _lectura.nivelCm;
+    if (n == null) {
+      return 'Sin trama N aún. Acércate al sensor: si llega N/L/V verás el cambio aquí y en la terminal.';
+    }
+    if (_nivelAnterior == null) {
+      return 'Primera lectura de distancia.';
+    }
+    final delta = n - _nivelAnterior!;
+    if (delta < 0) {
+      return 'Acercando (↓ ${-delta} cm): menos distancia ⇒ más agua cerca del sensor.';
+    }
+    if (delta > 0) {
+      return 'Alejando (↑ $delta cm): más distancia ⇒ menos agua / tanque más vacío.';
+    }
+    return 'Distancia estable.';
+  }
+
+  String _fmt(int? v) => v?.toString() ?? '—';
+
+  int? _nivelAnterior;
 
   @override
   Widget build(BuildContext context) {
     final conectado = _estado == EstadoBt.conectado;
+    final puedeLlenar = conectado && _lectura.puedeLlenar;
     final colorEstado = switch (_estado) {
       EstadoBt.conectado => const Color(0xFF1B6B4A),
       EstadoBt.error => const Color(0xFFB3261E),
@@ -277,13 +320,106 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                   ),
             ),
             const SizedBox(height: 8),
+            _Tarjeta(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.sensors, color: Color(0xFF1B6B4A)),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Ultrasonido (NIVEL_TANQUE)',
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        _fmt(_lectura.nivelCm),
+                        style: const TextStyle(
+                          fontSize: 48,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF1B6B4A),
+                          height: 1,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      const Padding(
+                        padding: EdgeInsets.only(bottom: 6),
+                        child: Text(
+                          'cm',
+                          style: TextStyle(fontSize: 16, color: Color(0xFF5F6368)),
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        _lectura.nivelCm == null
+                            ? '—'
+                            : (_lectura.hayAguaPorNivel == true
+                                ? 'Hay agua'
+                                : 'Sin agua'),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: _lectura.hayAguaPorNivel == true
+                              ? const Color(0xFF1B6B4A)
+                              : const Color(0xFFB3261E),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: LinearProgressIndicator(
+                      minHeight: 10,
+                      // Distancia menor = más lleno: mapear 0..30 cm → 1..0
+                      value: _lectura.nivelCm == null
+                          ? 0
+                          : (1.0 -
+                                  (_lectura.nivelCm!.clamp(0, 30) / 30.0))
+                              .clamp(0.05, 1.0),
+                      backgroundColor: const Color(0xFFE8EEF0),
+                      color: const Color(0xFF0284C7),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    _textoTendenciaNivel,
+                    style: const TextStyle(fontSize: 13, color: Color(0xFF3C4043)),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'Umbral PIC (Proyecto-3): ≤${ProtocoloPic.umbralNivelCm} cm = L, '
+                    '>${ProtocoloPic.umbralNivelCm} cm = V. '
+                    'Acércate al sensor para ver bajar los cm.',
+                    style: TextStyle(fontSize: 11, color: Color(0xFF5F6368)),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            _SensorTile(
+              titulo: 'Nivel (N) · trama BT',
+              valor: _fmt(_lectura.nivelCm),
+              unidad: 'cm',
+              icono: Icons.straighten,
+              color: const Color(0xFF1B6B4A),
+              anchoCompleto: true,
+            ),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(
                   child: _SensorTile(
-                    titulo: 'Temperatura',
-                    valor: '${_lectura.temperatura}',
-                    unidad: '°C*',
+                    titulo: 'Temperatura (T)',
+                    valor: _fmt(_lectura.temperatura),
+                    unidad: '°C',
                     icono: Icons.thermostat,
                     color: const Color(0xFFD97706),
                   ),
@@ -291,44 +427,45 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: _SensorTile(
-                    titulo: 'Humedad',
-                    valor: '${_lectura.humedad}',
-                    unidad: '%*',
+                    titulo: 'Humedad (H)',
+                    valor: _lectura.humedadCodigo != null
+                        ? _lectura.humedadTexto
+                        : _fmt(_lectura.humedad),
+                    unidad: _lectura.humedadCodigo != null
+                        ? '(${_lectura.humedadCodigo})'
+                        : '',
                     icono: Icons.water_drop,
-                    color: const Color(0xFF0284C7),
+                    color: switch (_lectura.humedadCodigo) {
+                      ProtocoloPic.humBaja => const Color(0xFFB3261E),
+                      ProtocoloPic.humMedia => const Color(0xFFC47B1A),
+                      ProtocoloPic.humAlta => const Color(0xFF0284C7),
+                      _ => const Color(0xFF0284C7),
+                    },
                   ),
                 ),
               ],
-            ),
-            const SizedBox(height: 8),
-            _SensorTile(
-              titulo: 'Nivel del tanque',
-              valor: '${_lectura.nivelCm}',
-              unidad: 'cm',
-              icono: Icons.straighten,
-              color: const Color(0xFF1B6B4A),
-              anchoCompleto: true,
             ),
             const SizedBox(height: 8),
             _Tarjeta(
               child: Row(
                 children: [
                   Icon(
-                    _lectura.estadoTanque == 'V'
+                    _lectura.estadoRiego == ProtocoloPic.estadoNoPuedeRegar
                         ? Icons.warning_amber_rounded
                         : Icons.check_circle_outline,
-                    color: _lectura.estadoTanque == 'V'
+                    color: _lectura.estadoRiego == ProtocoloPic.estadoNoPuedeRegar
                         ? const Color(0xFFB3261E)
                         : const Color(0xFF1B6B4A),
                   ),
                   const SizedBox(width: 8),
-                  Expanded(child: Text(_textoTanque)),
+                  Expanded(child: Text(_textoRiego)),
                 ],
               ),
             ),
             const SizedBox(height: 4),
             const Text(
-              '* Valores según la conversión del firmware del PIC (ADC / ultrasonido).',
+              'Proyecto-4: T=temperatura °C, H+P/M/O=humedad, N=cm. '
+              'Llenar (B) solo si nivel ≤ 20 cm. Detener (A) siempre.',
               style: TextStyle(fontSize: 11, color: Color(0xFF5F6368)),
             ),
             const SizedBox(height: 20),
@@ -346,11 +483,13 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                     height: 56,
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFF0284C7),
+                        backgroundColor: puedeLlenar
+                            ? const Color(0xFF0284C7)
+                            : const Color(0xFF9AA0A6),
                       ),
-                      onPressed: !conectado
+                      onPressed: !puedeLlenar
                           ? null
-                          : () => _comando(_bt.llenarTanque, 'Comando Llenar (B)'),
+                          : () => _comando(_bt.llenarTanque, 'Comenzar / Llenar (B)'),
                       icon: const Icon(Icons.arrow_upward),
                       label: const Text('Llenar'),
                     ),
@@ -366,18 +505,96 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                       ),
                       onPressed: !conectado
                           ? null
-                          : () => _comando(_bt.vaciarTanque, 'Comando Vaciar/Parar (A)'),
-                      icon: const Icon(Icons.arrow_downward),
-                      label: const Text('Vaciar'),
+                          : () => _comando(_bt.vaciarTanque, 'Detener (A)'),
+                      icon: const Icon(Icons.stop),
+                      label: const Text('Detener'),
                     ),
                   ),
                 ),
               ],
             ),
+            if (conectado && !_lectura.puedeLlenar) ...[
+              const SizedBox(height: 8),
+              Text(
+                _lectura.motivoBloqueoLlenar,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFFB3261E),
+                ),
+              ),
+            ],
             const SizedBox(height: 8),
             const Text(
-              'Llenar envía «B» (bomba ON). Vaciar envía «A» (bomba OFF), según Proyecto.ASM.',
+              'Llenar (B) solo si nivel ≤ ${ProtocoloPic.umbralNivelCm} cm. '
+              'Detener (A) siempre disponible. Bloqueo solo en la app Flutter.',
               style: TextStyle(fontSize: 12, color: Color(0xFF5F6368)),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                Text(
+                  'Terminal BT',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+                const Spacer(),
+                TextButton(
+                  onPressed: () {
+                    setState(() => _terminal.clear());
+                    _bt.limpiarTerminal();
+                  },
+                  child: const Text('Limpiar'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Container(
+              height: 220,
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1A1D1E),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0xFF333738)),
+              ),
+              child: _terminal.isEmpty
+                  ? const Text(
+                      'Aquí verás TX (app→PIC), RX (PIC→app) y errores.\n'
+                      'Conecta el HC-05 y pulsa Llenar/Detener.',
+                      style: TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 12,
+                        color: Color(0xFF9AA0A6),
+                      ),
+                    )
+                  : ListView.builder(
+                      controller: _termScroll,
+                      itemCount: _terminal.length,
+                      itemBuilder: (context, i) {
+                        final line = _terminal[i];
+                        Color color = const Color(0xFFE8EAED);
+                        if (line.contains('TX  ')) {
+                          color = const Color(0xFF7CB342);
+                        } else if (line.contains('RX  ')) {
+                          color = const Color(0xFF64B5F6);
+                        } else if (line.contains('ERR ')) {
+                          color = const Color(0xFFEF5350);
+                        } else if (line.contains('OK  ')) {
+                          color = const Color(0xFFFFD54F);
+                        }
+                        return Text(
+                          line,
+                          style: TextStyle(
+                            fontFamily: 'monospace',
+                            fontSize: 11,
+                            height: 1.35,
+                            color: color,
+                          ),
+                        );
+                      },
+                    ),
             ),
             if (_ocupado) ...[
               const SizedBox(height: 24),

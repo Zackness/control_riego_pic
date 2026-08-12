@@ -1,100 +1,260 @@
-/// Protocolo serie con el PIC18F4550 vía HC-05 (9600 8N1).
+/// Protocolo serie según `Proyecto-3.ASM` (HC-05, 9600 8N1).
 ///
-/// PIC → App (cíclico):
-///   Txxx  temperatura (3 dígitos ASCII)
-///   Hyyy  humedad     (3 dígitos ASCII)
-///   Nzzz  nivel cm    (3 dígitos ASCII)
-///   L     tanque listo para regar
-///   V     tanque vacío (no se puede regar)
+/// App → PIC (`RECIBIR_DATO`):
+///   'B' (0x42) bomba ON · 'A' (0x41) bomba OFF
 ///
-/// App → PIC:
-///   B  encender bomba (llenar / regar)
-///   A  apagar bomba   (detener / vaciar control)
+/// PIC → App (`ENVIAR_DATOS_BT` / Proyecto-4):
+///   Tddd          temperatura en °C (TEMP_CAD = ADC/5, 3 dígitos ASCII)
+///   H + letra     humedad por rangos YL-69:
+///                   P = BAJA  (ADC 200–255, ESTADO_HUM=0)
+///                   M = MEDIA (ADC 111–199, ESTADO_HUM=1)
+///                   O = ALTA  (ADC 0–110,   ESTADO_HUM=2)
+///   Nddd          nivel ultrasonido cm
+///   #             fin de trama
+///   L / V         riego (L si humedad baja y tanque ≤ umbral)
+///
+/// Umbral tanque en EVALUAR_RIEGO: NIVEL_TANQUE > 20 → V
 class ProtocoloPic {
-  static const int llenar = 0x42; // 'B'
-  static const int vaciar = 0x41; // 'A'
+  static const String prefijoTemperatura = 'T';
+  static const String prefijoHumedad = 'H';
+  static const String prefijoNivel = 'N';
+  static const String estadoPuedeRegar = 'L';
+  static const String estadoNoPuedeRegar = 'V';
+  static const String finTrama = '#';
 
-  static const String cmdLlenar = 'B';
-  static const String cmdVaciar = 'A';
+  /// Proyecto-3: CPFSGT NIVEL_TANQUE con .20
+  static const int umbralNivelCm = 20;
+
+  /// Letras tras 'H' (NIVELES_HUM / ENVIAR_DATOS_BT)
+  static const String humBaja = 'P';
+  static const String humMedia = 'M';
+  static const String humAlta = 'O';
+
+  static const int byteComenzar = 0x42;
+  static const int byteDetener = 0x41;
+  static const String cmdComenzar = 'B';
+  static const String cmdDetener = 'A';
+  static const String cmdLlenar = cmdComenzar;
+  static const String cmdVaciar = cmdDetener;
+
+  static String textoHumedad(String? codigo) {
+    switch (codigo) {
+      case humBaja:
+        return 'Baja';
+      case humMedia:
+        return 'Media';
+      case humAlta:
+        return 'Alta';
+      default:
+        return '—';
+    }
+  }
 }
 
 class LecturaSensores {
-  final int temperatura;
-  final int humedad;
-  final int nivelCm;
-  final String? estadoTanque; // 'L', 'V' o null
+  final int? temperatura;
+
+  /// Código P/M/O (Proyecto-3). Null si aún no llega.
+  final String? humedadCodigo;
+
+  /// Compat: valor numérico si el firmware viejo mandaba Hddd.
+  final int? humedad;
+
+  final int? nivelCm;
+  final String? estadoRiego;
 
   const LecturaSensores({
-    this.temperatura = 0,
-    this.humedad = 0,
-    this.nivelCm = 0,
-    this.estadoTanque,
+    this.temperatura,
+    this.humedadCodigo,
+    this.humedad,
+    this.nivelCm,
+    this.estadoRiego,
   });
+
+  String get humedadTexto => ProtocoloPic.textoHumedad(humedadCodigo);
+
+  bool? get hayAguaPorNivel {
+    final n = nivelCm;
+    if (n == null) return null;
+    return n <= ProtocoloPic.umbralNivelCm;
+  }
+
+  /// Prioridad a cm; ≤ 20 cm permite Llenar.
+  bool get puedeLlenar {
+    if (nivelCm != null) {
+      return nivelCm! <= ProtocoloPic.umbralNivelCm;
+    }
+    if (estadoRiego == ProtocoloPic.estadoNoPuedeRegar) return false;
+    if (estadoRiego == ProtocoloPic.estadoPuedeRegar) return true;
+    return true;
+  }
+
+  String get motivoBloqueoLlenar {
+    if (nivelCm != null && nivelCm! > ProtocoloPic.umbralNivelCm) {
+      return 'Bloqueado: $nivelCm cm > ${ProtocoloPic.umbralNivelCm} cm '
+          '(poca agua / sensor lejos).';
+    }
+    if (nivelCm == null && estadoRiego == ProtocoloPic.estadoNoPuedeRegar) {
+      return 'Bloqueado: estado V (sin agua). Esperando nivel N…';
+    }
+    return '';
+  }
 
   LecturaSensores copyWith({
     int? temperatura,
+    String? humedadCodigo,
     int? humedad,
     int? nivelCm,
-    String? estadoTanque,
+    String? estadoRiego,
   }) {
     return LecturaSensores(
       temperatura: temperatura ?? this.temperatura,
+      humedadCodigo: humedadCodigo ?? this.humedadCodigo,
       humedad: humedad ?? this.humedad,
       nivelCm: nivelCm ?? this.nivelCm,
-      estadoTanque: estadoTanque ?? this.estadoTanque,
+      estadoRiego: estadoRiego ?? this.estadoRiego,
     );
   }
 }
 
-/// Parsea el flujo de bytes que envía el PIC.
 class ParserBluetoothPic {
-  final StringBuffer _buf = StringBuffer();
+  String? _campo;
+  final StringBuffer _digitos = StringBuffer();
   LecturaSensores _actual = const LecturaSensores();
+  bool _cambio = false;
 
   LecturaSensores get actual => _actual;
 
-  /// Devuelve la lectura actualizada si hubo un cambio parseable.
-  LecturaSensores? alimentar(List<int> bytes) {
-    for (final b in bytes) {
-      final c = String.fromCharCode(b);
-      if (c == 'L' || c == 'V') {
-        _actual = _actual.copyWith(estadoTanque: c);
-        continue;
-      }
-      if (c == 'T' || c == 'H' || c == 'N') {
-        _buf.clear();
-        _buf.write(c);
-        continue;
-      }
-      if (_buf.isEmpty) continue;
-      if (RegExp(r'[0-9]').hasMatch(c)) {
-        _buf.write(c);
-        if (_buf.length == 4) {
-          _aplicarTrama(_buf.toString());
-          _buf.clear();
-        }
-      } else {
-        _buf.clear();
-      }
+  void _aplicarNivel(int valor) {
+    final estado = valor <= ProtocoloPic.umbralNivelCm
+        ? ProtocoloPic.estadoPuedeRegar
+        : ProtocoloPic.estadoNoPuedeRegar;
+    if (_actual.nivelCm != valor || _actual.estadoRiego != estado) {
+      _actual = _actual.copyWith(nivelCm: valor, estadoRiego: estado);
+      _cambio = true;
     }
-    return _actual;
   }
 
-  void _aplicarTrama(String trama) {
-    final tipo = trama[0];
-    final valor = int.tryParse(trama.substring(1)) ?? 0;
-    switch (tipo) {
-      case 'T':
-        _actual = _actual.copyWith(temperatura: valor);
-      case 'H':
-        _actual = _actual.copyWith(humedad: valor);
-      case 'N':
-        _actual = _actual.copyWith(nivelCm: valor);
+  void _aplicarHumedadCodigo(String codigo) {
+    if (_actual.humedadCodigo != codigo) {
+      _actual = _actual.copyWith(humedadCodigo: codigo);
+      _cambio = true;
     }
+  }
+
+  LecturaSensores? alimentar(List<int> bytes) {
+    _cambio = false;
+    for (final b in bytes) {
+      final c = String.fromCharCode(b);
+
+      if (c == ProtocoloPic.finTrama) {
+        _cerrarCampo();
+        continue;
+      }
+
+      if (c == ProtocoloPic.estadoPuedeRegar ||
+          c == ProtocoloPic.estadoNoPuedeRegar) {
+        _cerrarCampo();
+        if (_actual.nivelCm != null) {
+          final segunCm = _actual.nivelCm! <= ProtocoloPic.umbralNivelCm
+              ? ProtocoloPic.estadoPuedeRegar
+              : ProtocoloPic.estadoNoPuedeRegar;
+          if (_actual.estadoRiego != segunCm) {
+            _actual = _actual.copyWith(estadoRiego: segunCm);
+            _cambio = true;
+          }
+        } else if (_actual.estadoRiego != c) {
+          _actual = _actual.copyWith(estadoRiego: c);
+          _cambio = true;
+        }
+        continue;
+      }
+
+      if (c == ProtocoloPic.prefijoTemperatura ||
+          c == ProtocoloPic.prefijoHumedad ||
+          c == ProtocoloPic.prefijoNivel) {
+        _cerrarCampo();
+        _campo = c;
+        _digitos.clear();
+        continue;
+      }
+
+      // Proyecto-3: tras H viene P / M / O
+      if (_campo == ProtocoloPic.prefijoHumedad &&
+          (c == ProtocoloPic.humBaja ||
+              c == ProtocoloPic.humMedia ||
+              c == ProtocoloPic.humAlta)) {
+        _aplicarHumedadCodigo(c);
+        _campo = null;
+        _digitos.clear();
+        continue;
+      }
+
+      if (_campo == null) continue;
+
+      if (b >= 0x30 && b <= 0x39) {
+        _digitos.write(c);
+        if (_digitos.length >= 3) {
+          _cerrarCampo();
+        }
+      } else if (_campo == ProtocoloPic.prefijoNivel &&
+          _digitos.isEmpty &&
+          b <= 200 &&
+          !_esPrefijoOEstado(c) &&
+          !_esLetraAscii(b)) {
+        _aplicarNivel(b);
+        _campo = null;
+      } else {
+        _cerrarCampo();
+        _campo = null;
+        _digitos.clear();
+      }
+    }
+    return _cambio ? _actual : null;
+  }
+
+  bool _esLetraAscii(int b) =>
+      (b >= 0x41 && b <= 0x5A) || (b >= 0x61 && b <= 0x7A);
+
+  bool _esPrefijoOEstado(String c) {
+    return c == ProtocoloPic.prefijoTemperatura ||
+        c == ProtocoloPic.prefijoHumedad ||
+        c == ProtocoloPic.prefijoNivel ||
+        c == ProtocoloPic.estadoPuedeRegar ||
+        c == ProtocoloPic.estadoNoPuedeRegar ||
+        c == ProtocoloPic.finTrama;
+  }
+
+  void _cerrarCampo() {
+    if (_campo == null) return;
+    if (_digitos.isNotEmpty) {
+      final valor = int.tryParse(_digitos.toString());
+      if (valor != null) {
+        switch (_campo) {
+          case ProtocoloPic.prefijoTemperatura:
+            if (_actual.temperatura != valor) {
+              _actual = _actual.copyWith(temperatura: valor);
+              _cambio = true;
+            }
+          case ProtocoloPic.prefijoHumedad:
+            // Compat firmware viejo Hddd
+            if (_actual.humedad != valor) {
+              _actual = _actual.copyWith(humedad: valor);
+              _cambio = true;
+            }
+          case ProtocoloPic.prefijoNivel:
+            _aplicarNivel(valor);
+        }
+      }
+    }
+    _campo = null;
+    _digitos.clear();
   }
 
   void reset() {
-    _buf.clear();
+    _campo = null;
+    _digitos.clear();
     _actual = const LecturaSensores();
+    _cambio = false;
   }
 }
