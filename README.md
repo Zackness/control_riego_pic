@@ -1,5 +1,7 @@
 # Control de riego con PIC18F4550
 
+Proyecto de la materia **Microcontroladores** de **Ingeniería Mecatrónica**, **UNEXPO Núcleo Carora**.
+
 Sistema académico de **control de riego y tanque**: un microcontrolador PIC mide temperatura, humedad y nivel de agua; una app Android se conecta por Bluetooth clásico y permite **llenar** o **detener** la bomba.
 
 Este repositorio es **software libre / código abierto** (licencia MIT). Puedes verlo, copiarlo, estudiarlo y modificarlo con libertad.
@@ -9,6 +11,7 @@ Este repositorio es **software libre / código abierto** (licencia MIT). Puedes 
 ## Universidad y créditos
 
 **Universidad Nacional Experimental Politécnica “Antonio José de Sucre” (UNEXPO)**  
+**Núcleo Carora** · Carrera: **Ingeniería Mecatrónica** · Materia: **Microcontroladores**  
 Sección 1 · Profesor: **Ing. Yoel Pire** · Agosto 2026
 
 | Rol | Personas |

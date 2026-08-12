@@ -1,6 +1,6 @@
 # Firmware PIC18F4550
 
-Código en ensamblador del equipo de laboratorio **UNEXPO** (sección 1, prof. Ing. Yoel Pire).
+Código en ensamblador del equipo de laboratorio de **Microcontroladores**, **Ingeniería Mecatrónica**, **UNEXPO Núcleo Carora** (sección 1, prof. Ing. Yoel Pire).
 
 **Autores:** Otto Rojas, María Franco, Julio Gaitan, Hector Ramos.
 
